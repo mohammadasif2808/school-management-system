@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Outlet, Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
 const MainLayout: React.FC = () => {
   const { user, logout } = useAuth()
+  const [frontOfficeOpen, setFrontOfficeOpen] = useState(false)
 
   return (
     <div className="min-h-screen flex bg-slate-50">
@@ -31,17 +32,67 @@ const MainLayout: React.FC = () => {
 
           <div className="mb-4 border-t pt-4">
             <div className="text-xs text-slate-400 mb-2 uppercase tracking-wide">Front Office</div>
-            <ul>
-              <li className="my-2">
-                <Link to="#" className="flex items-center justify-between gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="flex items-center gap-3">
-                    <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-building" /></div>
-                    <span className="text-sm">Front Office</span>
-                  </div>
-                  <i className="fa-solid fa-chevron-right text-slate-400 text-xs" />
-                </Link>
-              </li>
-            </ul>
+
+            <div>
+              <button
+                aria-expanded={frontOfficeOpen}
+                onClick={() => setFrontOfficeOpen((s) => !s)}
+                className="w-full flex items-center justify-between gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-building" /></div>
+                  <span className="text-sm">Front Office</span>
+                </div>
+                <i className={`fa-solid fa-chevron-right text-slate-400 text-xs transition-transform ${frontOfficeOpen ? 'rotate-90' : ''}`} />
+              </button>
+
+              {frontOfficeOpen && (
+                <ul className="mt-2 pl-8">
+                  <li className="my-1">
+                    <Link to="/front-office/visitors" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Visitors Log</span>
+                    </Link>
+                  </li>
+                  <li className="my-1">
+                    <Link to="/front-office/phone-calls" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Phone Calls</span>
+                    </Link>
+                  </li>
+                  <li className="my-1">
+                    <Link to="/front-office/half-day-notices" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Half Day Notices</span>
+                    </Link>
+                  </li>
+                  <li className="my-1">
+                    <Link to="/front-office/postal" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Postal</span>
+                    </Link>
+                  </li>
+                  <li className="my-1">
+                    <Link to="/front-office/admission-enquiries" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Admission Enquiries</span>
+                    </Link>
+                  </li>
+                  <li className="my-1">
+                    <Link to="/front-office/complaints" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Complaints</span>
+                    </Link>
+                  </li>
+                  <li className="my-1">
+                    <Link to="/front-office/setup" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <span>Setup</span>
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </div>
           </div>
 
           <div className="mb-4 border-t pt-4">
@@ -96,7 +147,7 @@ const MainLayout: React.FC = () => {
                 </Link>
               </li>
               <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
+                <Link to="/front-office/half-day-notices" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
                   <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-circle-check" /></div>
                   <span className="text-sm">Half Day Notices</span>
                 </Link>

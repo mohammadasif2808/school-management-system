@@ -11,12 +11,24 @@ const StudentList: React.FC = () => {
   const [search, setSearch] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
+  const [classes, setClasses] = useState<any[]>([])
 
   useEffect(() => {
     listStudents()
       .then((data) => setStudents(data))
       .catch((err) => setError(err?.message || 'Unable to load students'))
       .finally(() => setLoading(false))
+
+    // load classes for name display
+    ;(async () => {
+      try {
+        const api = (await import('../../services/api')).default
+        const res: any = await api.get('/classes')
+        setClasses(res.data || [])
+      } catch (e) {
+        setClasses([])
+      }
+    })()
   }, [])
 
   const handleDelete = async (id?: number) => {
@@ -42,12 +54,14 @@ const StudentList: React.FC = () => {
   const paged = filtered.slice((page - 1) * pageSize, page * pageSize)
 
   const columns = [
-    { key: 'id', title: '#', render: (r: Student) => r.id },
+    { key: 'id', title: 'ID', render: (r: Student) => r.id },
     { key: 'name', title: 'Name', render: (r: Student) => r.name },
-    { key: 'dob', title: 'DOB', render: (r: Student) => r.dob || '-' },
+    { key: 'class', title: 'Class', render: (r: Student) => classes.find((c) => c.id === r.class_id)?.name || '-' },
+    { key: 'admission_no', title: 'Admission No', render: (r: Student) => (r.admission_no || '-') },
+    { key: 'contact', title: 'Contact', render: (r: Student) => (r.contact || '-') },
     {
       key: 'actions',
-      title: 'Actions',
+      title: 'Action',
       render: (r: Student) => (
         <div className="flex items-center gap-2">
           <Link className="text-indigo-600" to={`/students/${r.id}/edit`}>

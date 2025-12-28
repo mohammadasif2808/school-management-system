@@ -12,6 +12,13 @@ import StaffList from './pages/staff/StaffList'
 import StaffForm from './pages/staff/StaffForm'
 import ResultsList from './pages/results/ResultsList'
 import ResultForm from './pages/results/ResultForm'
+import VisitorsLog from './pages/frontoffice/VisitorsLog'
+import PhoneCalls from './pages/frontoffice/PhoneCalls'
+import HalfDayNotices from './pages/frontoffice/HalfDayNotices'
+import Postal from './pages/frontoffice/Postal'
+import AdmissionEnquiries from './pages/frontoffice/AdmissionEnquiries'
+import Complaints from './pages/frontoffice/Complaints'
+import FrontOfficeSetup from './pages/frontoffice/FrontOfficeSetup'
 const AppRouter: React.FC = () => {
   return (
     <AuthProvider>
@@ -37,6 +44,14 @@ const AppRouter: React.FC = () => {
           <Route path="results" element={<ResultsList />} />
           <Route path="results/new" element={<ResultForm />} />
           <Route path="results/:id/edit" element={<ResultForm />} />
+
+          <Route path="front-office/visitors" element={<VisitorsLog />} />
+          <Route path="front-office/phone-calls" element={<PhoneCalls />} />
+          <Route path="front-office/half-day-notices" element={<HalfDayNotices />} />
+          <Route path="front-office/postal" element={<Postal />} />
+          <Route path="front-office/admission-enquiries" element={<AdmissionEnquiries />} />
+          <Route path="front-office/complaints" element={<Complaints />} />
+          <Route path="front-office/setup" element={<FrontOfficeSetup />} />
           {/* Add more routes per module here */}
         </Route>
 

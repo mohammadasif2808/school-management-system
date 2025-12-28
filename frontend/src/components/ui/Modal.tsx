@@ -1,6 +1,13 @@
 import React from 'react'
 
-const Modal: React.FC<{ open: boolean; onClose: () => void; title?: string }> = ({ open, onClose, title, children }) => {
+type ModalProps = {
+  open: boolean
+  onClose: () => void
+  title?: string
+  children?: React.ReactNode
+}
+
+const Modal: React.FC<ModalProps> = ({ open, onClose, title, children }) => {
   if (!open) return null
   return (
     <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
