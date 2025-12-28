@@ -19,6 +19,11 @@ import Postal from './pages/frontoffice/Postal'
 import AdmissionEnquiries from './pages/frontoffice/AdmissionEnquiries'
 import Complaints from './pages/frontoffice/Complaints'
 import FrontOfficeSetup from './pages/frontoffice/FrontOfficeSetup'
+import Parents from './pages/people/Parents'
+import PromoteStudents from './pages/students/PromoteStudents'
+import RollNumbers from './pages/students/RollNumbers'
+import StudentAttendance from './pages/attendance/StudentAttendance'
+import StudentAttendanceReport from './pages/attendance/StudentAttendanceReport'
 const AppRouter: React.FC = () => {
   return (
     <AuthProvider>
@@ -46,12 +51,18 @@ const AppRouter: React.FC = () => {
           <Route path="results/:id/edit" element={<ResultForm />} />
 
           <Route path="front-office/visitors" element={<VisitorsLog />} />
+          <Route path="promote-students" element={<PromoteStudents />} />
+          <Route path="roll-numbers" element={<RollNumbers />} />
+          <Route path="attendance/student" element={<StudentAttendance />} />
+          <Route path="attendance/report" element={<StudentAttendanceReport />} />
           <Route path="front-office/phone-calls" element={<PhoneCalls />} />
           <Route path="front-office/half-day-notices" element={<HalfDayNotices />} />
           <Route path="front-office/postal" element={<Postal />} />
           <Route path="front-office/admission-enquiries" element={<AdmissionEnquiries />} />
           <Route path="front-office/complaints" element={<Complaints />} />
           <Route path="front-office/setup" element={<FrontOfficeSetup />} />
+
+          <Route path="parents" element={<Parents />} />
           {/* Add more routes per module here */}
         </Route>
 

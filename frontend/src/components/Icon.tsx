@@ -58,6 +58,22 @@ const Icon: React.FC<Props> = ({ name, className = '', size = 18 }) => {
         </svg>
       )
 
+    case 'download':
+      return (
+        <svg {...common} className={className} xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v10m0 0l4-4m-4 4l-4-4" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21H3" />
+        </svg>
+      )
+
+    case 'search':
+      return (
+        <svg {...common} className={className} xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+      )
+
     case 'list':
       return (
         <svg {...common} className={className} xmlns="http://www.w3.org/2000/svg" aria-hidden>

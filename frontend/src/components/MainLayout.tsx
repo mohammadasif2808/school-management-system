@@ -144,7 +144,7 @@ const MainLayout: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                <Link to="/parents" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
                   <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="user" className="w-4 h-4" /></div>
                   <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Parents</span>
                 </Link>
@@ -156,13 +156,13 @@ const MainLayout: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                <Link to="/promote-students" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
                   <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="external" className="w-4 h-4" /></div>
                   <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Promote Student</span>
                 </Link>
               </li>
               <li>
-                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                <Link to="/roll-numbers" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
                   <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="list" className="w-4 h-4" /></div>
                   <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Roll Numbers</span>
                 </Link>
@@ -174,7 +174,7 @@ const MainLayout: React.FC = () => {
             <div className="text-xs text-slate-400 mb-2 uppercase tracking-wide">Attendance</div>
             <ul className="space-y-2">
               <li>
-                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                <Link to="/attendance/report" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
                   <div className={`w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm ${collapsed ? 'mx-auto' : ''}`}><Icon name="calendar" className="w-4 h-4" /></div>
                   <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Student Attendance</span>
                 </Link>
