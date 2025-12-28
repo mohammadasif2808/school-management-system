@@ -1,4 +1,5 @@
 import React from 'react'
+import Icon from '../Icon'
 
 const MetricCard: React.FC<{ title: string; value: number | string; color: string; subtitle?: string }> = ({
   title,
@@ -10,7 +11,7 @@ const MetricCard: React.FC<{ title: string; value: number | string; color: strin
     <div className="bg-white rounded shadow p-4 flex items-start gap-4">
       <div className={`w-12 h-12 rounded flex items-center justify-center`} style={{ background: color }}>
         {/* placeholder icon */}
-        <i className="fa-solid fa-chart-simple text-xl text-white" />
+        <Icon name="gauge" className="text-white w-6 h-6" />
       </div>
 
       <div className="flex-1">

@@ -1,191 +1,250 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { Outlet, Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import Icon from './Icon'
 
 const MainLayout: React.FC = () => {
   const { user, logout } = useAuth()
   const [frontOfficeOpen, setFrontOfficeOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState<boolean>(() => localStorage.getItem('sidebar-collapsed') === 'true')
+  const profileRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+        setProfileOpen(false)
+      }
+    }
+    document.addEventListener('click', handler)
+    return () => document.removeEventListener('click', handler)
+  }, [])
+
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      const next = !c
+      localStorage.setItem('sidebar-collapsed', String(next))
+      return next
+    })
+  }
 
   return (
     <div className="min-h-screen flex bg-slate-50">
-      <aside className="w-56 bg-white border-r flex flex-col">
-        <div className="px-3 py-3 flex items-center gap-3 border-b">
-          <div className="w-7 h-7 rounded bg-indigo-600 flex items-center justify-center text-white text-xs font-bold">SF</div>
-          <div>
+      <aside className={`bg-white border-r flex flex-col h-screen transition-all duration-200 ${collapsed ? 'w-16' : 'w-56'}`}>
+        <div className="px-3 py-3 flex items-center gap-2 border-b">
+          <div className={`w-8 h-8 rounded-sm bg-indigo-600 flex items-center justify-center text-white font-bold ${collapsed ? 'mx-auto' : ''}`}>SF</div>
+          <div className={`flex-1 ${collapsed ? 'hidden' : ''}`}>
             <div className="text-sm font-semibold">School Name</div>
             <div className="text-xs text-slate-400">Admin</div>
           </div>
+          <button onClick={toggleCollapsed} className="p-1 text-slate-500">
+            <Icon name="chevRight" className={`w-4 h-4 ${collapsed ? '' : 'rotate-180'}`} />
+          </button>
         </div>
 
-        <nav className="p-2 flex-1 overflow-auto">
-          <div className="mb-4">
+        <nav className="p-2 flex-1 overflow-y-auto space-y-4">
+          <div>
             <div className="text-xs text-slate-400 mb-2 uppercase tracking-wide">Dashboard</div>
-            <ul>
-              <li className="my-2">
-                <Link to="/" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-solid fa-gauge" /></div>
-                  <span className="ml-2 text-sm">Dashboard</span>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className={`w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm ${collapsed ? 'mx-auto' : ''}`}><Icon name="gauge" className="w-4 h-4" /></div>
+                  <span className={`ml-1 text-sm ${collapsed ? 'hidden' : ''}`}>Dashboard</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="mb-4 border-t pt-4">
-            <div className="text-xs text-slate-400 mb-2 uppercase tracking-wide">Front Office</div>
+          <div>
+            <div className="text-xs text-slate-400 mb-3 uppercase tracking-wide">Front Office</div>
 
             <div>
               <button
                 aria-expanded={frontOfficeOpen}
                 onClick={() => setFrontOfficeOpen((s) => !s)}
-                className="w-full flex items-center justify-between gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50"
+                className="w-full flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-building" /></div>
-                  <span className="text-sm">Front Office</span>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm ${collapsed ? 'mx-auto' : ''}`}><Icon name="building" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Front Office</span>
                 </div>
-                <i className={`fa-solid fa-chevron-right text-slate-400 text-xs transition-transform ${frontOfficeOpen ? 'rotate-90' : ''}`} />
+                <Icon name="chevRight" className={`w-3 h-3 text-slate-400 transition-transform ${frontOfficeOpen ? 'rotate-90' : ''}`} />
               </button>
 
-              {frontOfficeOpen && (
-                <ul className="mt-2 pl-8">
-                  <li className="my-1">
+              {frontOfficeOpen && !collapsed && (
+                <ul className="mt-2 pl-8 space-y-1">
+                  <li>
                     <Link to="/front-office/visitors" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Visitors Log</span>
                     </Link>
                   </li>
-                  <li className="my-1">
+                  <li>
                     <Link to="/front-office/phone-calls" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Phone Calls</span>
                     </Link>
                   </li>
-                  <li className="my-1">
+                  <li>
                     <Link to="/front-office/half-day-notices" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Half Day Notices</span>
                     </Link>
                   </li>
-                  <li className="my-1">
+                  <li>
                     <Link to="/front-office/postal" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Postal</span>
                     </Link>
                   </li>
-                  <li className="my-1">
+                  <li>
                     <Link to="/front-office/admission-enquiries" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Admission Enquiries</span>
                     </Link>
                   </li>
-                  <li className="my-1">
+                  <li>
                     <Link to="/front-office/complaints" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Complaints</span>
                     </Link>
                   </li>
-                  <li className="my-1">
+                  <li>
                     <Link to="/front-office/setup" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
-                      <span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                      <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
                       <span>Setup</span>
                     </Link>
                   </li>
                 </ul>
               )}
+
+              {frontOfficeOpen && collapsed && (
+                <div className="absolute left-16 top-20 bg-white shadow rounded p-2 z-50">
+                  <ul className="space-y-1">
+                    <li><Link to="/front-office/visitors" className="block px-3 py-1 text-sm">Visitors Log</Link></li>
+                    <li><Link to="/front-office/phone-calls" className="block px-3 py-1 text-sm">Phone Calls</Link></li>
+                    <li><Link to="/front-office/half-day-notices" className="block px-3 py-1 text-sm">Half Day Notices</Link></li>
+                    <li><Link to="/front-office/postal" className="block px-3 py-1 text-sm">Postal</Link></li>
+                    <li><Link to="/front-office/admission-enquiries" className="block px-3 py-1 text-sm">Admission Enquiries</Link></li>
+                    <li><Link to="/front-office/complaints" className="block px-3 py-1 text-sm">Complaints</Link></li>
+                    <li><Link to="/front-office/setup" className="block px-3 py-1 text-sm">Setup</Link></li>
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="mb-4 border-t pt-4">
-            <div className="text-xs text-slate-400 mb-2 uppercase tracking-wide">People</div>
-            <ul>
-              <li className="my-2">
-                <Link to="/students" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-solid fa-user-graduate" /></div>
-                  <span className="text-sm">Students</span>
+          <div>
+            <div className="text-xs text-slate-400 mb-3 uppercase tracking-wide">People</div>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/students" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className={`w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 ${collapsed ? 'mx-auto' : ''}`}><Icon name="userGraduate" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Students</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-solid fa-user" /></div>
-                  <span className="text-sm">Parents</span>
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="user" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Parents</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="/staff" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-solid fa-people-group" /></div>
+              <li>
+                <Link to="/staff" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="people" className="w-4 h-4" /></div>
                   <span className="text-sm">Staff</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-2 rounded hover:bg-slate-50">
-                  <div className="w-8 h-8 rounded bg-slate-50 border flex items-center justify-center text-slate-600"><i className="fa-solid fa-arrow-up-right-from-square" /></div>
-                  <span>Promote Student</span>
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="external" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Promote Student</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-2 rounded hover:bg-slate-50">
-                  <div className="w-8 h-8 rounded bg-slate-50 border flex items-center justify-center text-slate-600"><i className="fa-solid fa-list-ol" /></div>
-                  <span>Roll Numbers</span>
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600"><Icon name="list" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Roll Numbers</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="mb-4 border-t pt-4">
+          <div>
             <div className="text-xs text-slate-400 mb-2 uppercase tracking-wide">Attendance</div>
-            <ul>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-calendar-check" /></div>
-                  <span className="text-sm">Student Attendance</span>
+            <ul className="space-y-2">
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className={`w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm ${collapsed ? 'mx-auto' : ''}`}><Icon name="calendar" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Student Attendance</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-solid fa-chart-column" /></div>
-                  <span className="text-sm">Student Attendance Report</span>
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="gauge" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Student Attendance Report</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="/front-office/half-day-notices" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-circle-check" /></div>
+              <li>
+                <Link to="/front-office/half-day-notices" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="checkCircle" className="w-4 h-4" /></div>
                   <span className="text-sm">Half Day Notices</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-solid fa-user-check" /></div>
-                  <span className="text-sm">Staff Attendance</span>
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="user" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Staff Attendance</span>
                 </Link>
               </li>
-              <li className="my-2">
-                <Link to="#" className="flex items-center gap-3 text-slate-700 px-2 py-1 rounded hover:bg-slate-50">
-                  <div className="w-7 h-7 rounded bg-slate-50 border flex items-center justify-center text-slate-500 text-sm"><i className="fa-regular fa-file-lines" /></div>
-                  <span className="text-sm">Staff Attendance Report</span>
+              <li>
+                <Link to="#" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                  <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="list" className="w-4 h-4" /></div>
+                  <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Staff Attendance Report</span>
                 </Link>
               </li>
             </ul>
           </div>
         </nav>
 
-        <div className="absolute bottom-0 w-72 p-4 border-t">
-          <div className="text-xs text-slate-400 mb-1">Signed in as</div>
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded bg-slate-200 flex items-center justify-center">A</div>
-            <div className="text-sm">{user?.name || 'Admin'}</div>
-            <button onClick={logout} className="ml-auto px-2 py-1 border rounded text-sm">Logout</button>
-          </div>
-        </div>
+
       </aside>
 
       <main className="flex-1 p-6">
-        <header className="mb-6 flex items-center justify-between">
+        <header className="mb-6 flex items-center justify-between relative">
           <div className="text-lg font-semibold">Dashboard</div>
+
           <div className="flex items-center gap-4">
             <div className="text-sm text-slate-500">Academic Year : 2025-2026</div>
-            <div className="w-8 h-8 rounded bg-slate-200 flex items-center justify-center">U</div>
+
+            <div className="relative" ref={profileRef}>
+              <button
+                onClick={() => setProfileOpen((s) => !s)}
+                className="w-8 h-8 rounded-full overflow-hidden border bg-white flex items-center justify-center"
+                aria-label="Open profile menu"
+              >
+                <div className="w-8 h-8 bg-slate-200 flex items-center justify-center text-sm">{user?.name?.[0] || 'U'}</div>
+              </button>
+
+              {profileOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded shadow-lg p-3 text-sm z-50">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded bg-slate-200 flex items-center justify-center">{user?.name?.[0] || 'U'}</div>
+                    <div>
+                      <div className="font-semibold">{user?.name || 'Super Admin'}</div>
+                      <div className="text-xs text-slate-400">{user?.email || user?.username}</div>
+                    </div>
+                  </div>
+
+                  <div className="border-t pt-2">
+                    <button className="w-full text-left px-2 py-1 rounded hover:bg-slate-50">My Profile</button>
+                    <button onClick={logout} className="w-full text-left px-2 py-1 rounded hover:bg-slate-50">Logout</button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </header>
+        </header> 
 
         <section>
           <Outlet />
