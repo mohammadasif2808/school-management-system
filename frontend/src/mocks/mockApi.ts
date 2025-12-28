@@ -20,6 +20,11 @@ let staff = [
   { id: 1, name: 'Mr. Anderson', phone: '555-1234', designation: 'Teacher' }
 ]
 
+let results = [
+  { id: 1, student_name: 'John Doe', exam: 'Mid Term', marks: 78, grade: 'B' },
+  { id: 2, student_name: 'Jane Smith', exam: 'Mid Term', marks: 92, grade: 'A' }
+]
+
 const parseId = (path: string) => {
   const m = path.match(/\/(\w+)\/(\d+)/)
   return m ? Number(m[2]) : null
@@ -41,6 +46,10 @@ const mockApi = {
       return { data: students }
     }
 
+    if (path === '/results') {
+      return { data: results }
+    }
+
     if (path.match(/^\/students\/(\d+)/)) {
       const id = parseId(path)
       const s = students.find((x) => x.id === id) || null
@@ -50,11 +59,29 @@ const mockApi = {
     if (path === '/staff') {
       return { data: staff }
     }
+    if (path === '/results') {
+      return { data: results }
+    }
 
+    if (path.match(/^\/results\/(\d+)/)) {
+      const id = parseId(path)
+      const r = results.find((x) => x.id === id) || null
+      return { data: r }
+    }
     if (path.match(/^\/staff\/(\d+)/)) {
       const id = parseId(path)
       const s = staff.find((x) => x.id === id) || null
       return { data: s }
+    }
+
+    if (path === '/results') {
+      return { data: results }
+    }
+
+    if (path.match(/^\/results\/(\d+)/)) {
+      const id = parseId(path)
+      const r = results.find((x) => x.id === id) || null
+      return { data: r }
     }
 
     return { data: null }

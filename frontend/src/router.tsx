@@ -9,7 +9,9 @@ import { AuthProvider } from './contexts/AuthContext'
 import StudentList from './pages/students/StudentList'
 import StudentForm from './pages/students/StudentForm'
 import StaffList from './pages/staff/StaffList'
-
+import StaffForm from './pages/staff/StaffForm'
+import ResultsList from './pages/results/ResultsList'
+import ResultForm from './pages/results/ResultForm'
 const AppRouter: React.FC = () => {
   return (
     <AuthProvider>
@@ -30,6 +32,11 @@ const AppRouter: React.FC = () => {
           <Route path="students/:id/edit" element={<StudentForm />} />
 
           <Route path="staff" element={<StaffList />} />
+          <Route path="staff/new" element={<StaffForm />} />
+          <Route path="staff/:id/edit" element={<StaffForm />} />
+          <Route path="results" element={<ResultsList />} />
+          <Route path="results/new" element={<ResultForm />} />
+          <Route path="results/:id/edit" element={<ResultForm />} />
           {/* Add more routes per module here */}
         </Route>
 
