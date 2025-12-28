@@ -3,19 +3,39 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import MainLayout from './components/MainLayout'
+import ProtectedRoute from './components/ProtectedRoute'
+import { AuthProvider } from './contexts/AuthContext'
+
+import StudentList from './pages/students/StudentList'
+import StudentForm from './pages/students/StudentForm'
+import StaffList from './pages/staff/StaffList'
 
 const AppRouter: React.FC = () => {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
+    <AuthProvider>
+      <Routes>
+        <Route path="/login" element={<Login />} />
 
-      <Route path="/" element={<MainLayout />}>
-        <Route index element={<Dashboard />} />
-        {/* Add more routes per module here */}
-      </Route>
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="students" element={<StudentList />} />
+          <Route path="students/new" element={<StudentForm />} />
+          <Route path="students/:id/edit" element={<StudentForm />} />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+          <Route path="staff" element={<StaffList />} />
+          {/* Add more routes per module here */}
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AuthProvider>
   )
 }
 
