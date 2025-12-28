@@ -24,6 +24,14 @@ import PromoteStudents from './pages/students/PromoteStudents'
 import RollNumbers from './pages/students/RollNumbers'
 import StudentAttendance from './pages/attendance/StudentAttendance'
 import StudentAttendanceReport from './pages/attendance/StudentAttendanceReport'
+
+// Finance
+import FeesIndex from './pages/finance/FeesIndex'
+import FeesGeneration from './pages/finance/FeesGeneration'
+import FeesCollect from './pages/finance/FeesCollect'
+import FeesReport from './pages/finance/FeesReport'
+import AccountsIndex from './pages/finance/AccountsIndex'
+import ExpensesIndex from './pages/finance/ExpensesIndex'
 const AppRouter: React.FC = () => {
   return (
     <AuthProvider>
@@ -55,6 +63,14 @@ const AppRouter: React.FC = () => {
           <Route path="roll-numbers" element={<RollNumbers />} />
           <Route path="attendance/student" element={<StudentAttendance />} />
           <Route path="attendance/report" element={<StudentAttendanceReport />} />
+
+          {/* Finance & Accounts */}
+          <Route path="fees" element={<FeesIndex />} />
+          <Route path="fees/generate" element={<FeesGeneration />} />
+          <Route path="fees/collect" element={<FeesCollect />} />
+          <Route path="fees/report" element={<FeesReport />} />
+          <Route path="accounts" element={<AccountsIndex />} />
+          <Route path="expenses" element={<ExpensesIndex />} />
           <Route path="front-office/phone-calls" element={<PhoneCalls />} />
           <Route path="front-office/half-day-notices" element={<HalfDayNotices />} />
           <Route path="front-office/postal" element={<Postal />} />

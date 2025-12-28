@@ -205,6 +205,76 @@ const MainLayout: React.FC = () => {
               </li>
             </ul>
           </div>
+
+          <div>
+            <div className="text-xs text-slate-400 mb-3 uppercase tracking-wide">Finance & Accounts</div>
+
+            {!collapsed && (
+              <ul className="mt-1 space-y-1">
+                <li>
+                  <Link to="/fees" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="money" className="w-4 h-4" /></div>
+                      <span className="text-sm">Fees Maker</span>
+                    </div>
+                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                  </Link>
+                </li>
+
+                <li>
+                  <Link to="/accounts" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="book" className="w-4 h-4" /></div>
+                      <span className="text-sm">Accounts</span>
+                    </div>
+                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                  </Link>
+                </li>
+
+                <li>
+                  <Link to="/expenses" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="flag" className="w-4 h-4" /></div>
+                      <span className="text-sm">Expenses</span>
+                    </div>
+                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                  </Link>
+                </li>
+
+                <li>
+                  <Link to="/fees/report" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="download" className="w-4 h-4" /></div>
+                      <span className="text-sm">Fees Report</span>
+                    </div>
+                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                  </Link>
+                </li>
+
+                <li>
+                  <Link to="/fees/collect" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="checkCircle" className="w-4 h-4" /></div>
+                      <span className="text-sm">Fees Collection</span>
+                    </div>
+                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                  </Link>
+                </li>
+              </ul>
+            )}
+
+            {collapsed && (
+              <div className="absolute left-16 top-20 bg-white shadow rounded p-2 z-50">
+                <ul className="space-y-1">
+                  <li><Link to="/fees" className="block px-3 py-1 text-sm">Fees Maker</Link></li>
+                  <li><Link to="/accounts" className="block px-3 py-1 text-sm">Accounts</Link></li>
+                  <li><Link to="/expenses" className="block px-3 py-1 text-sm">Expenses</Link></li>
+                  <li><Link to="/fees/report" className="block px-3 py-1 text-sm">Fees Report</Link></li>
+                  <li><Link to="/fees/collect" className="block px-3 py-1 text-sm">Fees Collection</Link></li>
+                </ul>
+              </div>
+            )}
+          </div>
         </nav>
 
 
@@ -232,7 +302,7 @@ const MainLayout: React.FC = () => {
                     <div className="w-10 h-10 rounded bg-slate-200 flex items-center justify-center">{user?.name?.[0] || 'U'}</div>
                     <div>
                       <div className="font-semibold">{user?.name || 'Super Admin'}</div>
-                      <div className="text-xs text-slate-400">{user?.email || user?.username}</div>
+                      <div className="text-xs text-slate-400">{user?.email || ''}</div>
                     </div>
                   </div>
 

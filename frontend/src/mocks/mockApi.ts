@@ -22,6 +22,14 @@ let classesMock = [
   { id: 3, name: 'Grade 3' }
 ]
 
+let feeHeads = [
+  { id: 1, name: 'Tuition' },
+  { id: 2, name: 'Transport' },
+  { id: 3, name: 'Library' }
+]
+
+let fees: any[] = []
+
 let staff = [
   { id: 1, name: 'Mr. Anderson', phone: '555-1234', designation: 'Teacher' }
 ]
@@ -88,6 +96,14 @@ const mockApi = {
 
     if (path === '/classes') {
       return { data: classesMock }
+    }
+
+    if (path === '/fee-heads') {
+      return { data: feeHeads }
+    }
+
+    if (path === '/fees') {
+      return { data: fees }
     }
 
     if (path === '/results') {
@@ -218,6 +234,13 @@ const mockApi = {
       const s = { id, ...payload }
       students.push(s)
       return { data: s }
+    }
+
+    if (path === '/fees') {
+      const id = fees.length ? Math.max(...fees.map((f) => f.id)) + 1 : 1
+      const f = { id, ...payload, created_at: new Date().toISOString() }
+      fees.push(f)
+      return { data: f }
     }
 
     if (path === '/staff') {
