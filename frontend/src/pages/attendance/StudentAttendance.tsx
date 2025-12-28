@@ -20,12 +20,115 @@ const StudentAttendance: React.FC = () => {
   const [section, setSection] = useState('')
   const [date, setDate] = useState(formatDate(new Date()))
   const [students, setStudents] = useState<Array<{ id: number; name: string }>>([])
+  const [classesList, setClassesList] = useState<string[]>(['Class 1','Class 2','Class 3'])
+  const [sections, setSections] = useState<Array<{ id: number; section: string; medium?: string }>>([])
+  const [loading, setLoading] = useState(false)
   const dateRef = useRef<HTMLInputElement | null>(null)
+  const containerRef = useRef<HTMLDivElement | null>(null)
 
-  const fetchStudents = () => {
-    if (!className || !section || !date) return alert('Please select class, section and date')
-    // Replace with actual API call
-    setStudents([])
+
+  const handleClassChange = async (value: string) => {
+    setClassName(value)
+    setSection('')
+    setSections([])
+
+    // Prefer to use API to fetch sections by class name
+    try {
+      if (!value) return
+      setLoading(true)
+      const res = await fetch(`/attendance/student/get-sections?class_name=${encodeURIComponent(value)}`)
+      if (!res.ok) throw new Error('Failed to load sections')
+      const data = await res.json()
+      // expected data to be array of sections
+      setSections(data)
+      setLoading(false)
+    } catch (err) {
+      setLoading(false)
+      setSections([])
+    }
+  }
+
+  const fetchStudents = async () => {
+    if (!section || !date) return alert('Please select Class, Section and Date.')
+
+    // Set hidden state and show loading
+    if (containerRef.current) {
+      containerRef.current.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div><p class="mt-2">Loading students...</p></div>'
+    }
+
+    try {
+      const res = await fetch(`/attendance/student/fetch?school_class_id=${section}&date=${date}`, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' }
+      })
+      if (!res.ok) {
+        const text = await res.text()
+        throw new Error(text || 'Server error')
+      }
+      const json = await res.json()
+      if (json.html && containerRef.current) {
+        containerRef.current.innerHTML = json.html
+        // Initialize handlers for elements inside the returned HTML
+        initializeAttendanceHandlers(containerRef.current)
+      } else if (containerRef.current) {
+        containerRef.current.innerHTML = '<div class="alert alert-warning">No data received from server.</div>'
+      }
+    } catch (err) {
+      if (containerRef.current) containerRef.current.innerHTML = '<div class="alert alert-danger">Error fetching data. See console for details.</div>'
+      console.error(err)
+    }
+  }
+
+  // Initialize handlers that operate on the returned HTML
+  const initializeAttendanceHandlers = (container: HTMLElement) => {
+    // Event delegation for radios (attendance status)
+    container.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement
+      if (target && target.matches('input[type=radio][name^="attendance"]')) {
+        toggleAttendanceInputs(target)
+      }
+    })
+
+    // Handle mark-all buttons inside container
+    container.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement
+      if (!t) return
+      const btn = t.closest('.mark-all-btn') as HTMLElement | null
+      if (btn) {
+        const status = btn.getAttribute('data-status')
+        if (!status) return
+        const radios = container.querySelectorAll(`input[type="radio"][value="${status}"]`) as NodeListOf<HTMLInputElement>
+        radios.forEach(r => {
+          r.checked = true
+          toggleAttendanceInputs(r)
+        })
+      }
+    })
+
+    // Initialize existing checked radios
+    const checked = container.querySelectorAll('input[type=radio][name^="attendance"]:checked') as NodeListOf<HTMLInputElement>
+    checked.forEach((r) => toggleAttendanceInputs(r))
+  }
+
+  const toggleAttendanceInputs = (radio: HTMLInputElement) => {
+    const match = radio.name.match(/\[(\d+)\]/)
+    if (!match) return
+    const studentId = match[1]
+    const outTimeInput = document.getElementById('out_time_' + studentId) as HTMLInputElement | null
+    const leaveReasonInput = document.getElementById('leave_reason_' + studentId) as HTMLInputElement | null
+    if (!outTimeInput || !leaveReasonInput) return
+
+    if (radio.value === 'half_day') {
+      outTimeInput.style.display = 'block'
+      outTimeInput.disabled = false
+      leaveReasonInput.style.display = 'block'
+      leaveReasonInput.disabled = false
+    } else {
+      outTimeInput.style.display = 'none'
+      outTimeInput.disabled = true
+      outTimeInput.value = ''
+      leaveReasonInput.style.display = 'block'
+      leaveReasonInput.disabled = false
+    }
   }
 
   return (
@@ -39,19 +142,25 @@ const StudentAttendance: React.FC = () => {
         <div className="grid grid-cols-12 gap-4 items-end pb-4 border-b">
           <div className="col-span-3">
             <label className="text-sm text-slate-600 mb-1 block">Class *</label>
-            <select className="w-full p-3 border rounded bg-white" value={className} onChange={(e) => setClassName(e.target.value)}>
+            <select className="w-full p-3 border rounded bg-white" value={className} onChange={(e) => handleClassChange(e.target.value)}>
               <option value="">Select Class</option>
-              <option value="class-1">Class 1</option>
-              <option value="class-2">Class 2</option>
+              {classesList.length === 0 ? (
+                <option value="">No classes available</option>
+              ) : (
+                classesList.map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))
+              )}
             </select>
           </div>
 
           <div className="col-span-3">
             <label className="text-sm text-slate-600 mb-1 block">Section *</label>
-            <select className="w-full p-3 border rounded bg-slate-100" value={section} onChange={(e) => setSection(e.target.value)}>
+            <select className="w-full p-3 border rounded bg-slate-100" value={section} onChange={(e) => setSection(e.target.value)} disabled={sections.length === 0}>
               <option value="">Select Section</option>
-              <option value="A">A</option>
-              <option value="B">B</option>
+              {sections.map((s) => (
+                <option key={s.id} value={s.id}>{s.section}{s.medium ? ` (${s.medium})` : ''}</option>
+              ))}
             </select>
           </div>
 
@@ -75,11 +184,9 @@ const StudentAttendance: React.FC = () => {
         </div>
 
         <div className="mt-6 bg-slate-100 rounded p-8 text-center text-slate-500 min-h-[140px]">
-          {students.length === 0 ? (
+          <div ref={containerRef} className="min-h-[80px]">
             <div>Select Class, Section and Date, then click "Fetch" to load students.</div>
-          ) : (
-            <div>{students.length} students loaded</div>
-          )}
+          </div>
         </div>
       </div>
 
