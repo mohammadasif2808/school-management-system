@@ -63,35 +63,93 @@ const StudentList: React.FC = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold">Students</h1>
-        <Link to="/students/new">
-          <Button>Add Student</Button>
-        </Link>
+      {/* Header with title and actions */}
+      <div className="mb-2">
+        <div className="flex items-start justify-between mb-2">
+          <div>
+            <h1 className="text-2xl font-bold">Students</h1>
+            <div className="text-sm text-slate-400">Dashboard / Students</div>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link to="/students/new">
+              <Button className="text-sm px-4 py-2">+ Create Student</Button>
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <button className="px-3 py-1 border rounded text-sm flex items-center gap-2"><i className="fa-solid fa-file-import" /> Import</button>
+            <button className="px-3 py-1 border rounded text-sm flex items-center gap-2"><i className="fa-solid fa-download" /> Export</button>
+          </div>
+
+          {/* empty area to match screenshot */}
+          <div />
+        </div>
       </div>
 
-      <div className="mb-4 flex gap-2">
-        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name or id" />
-      </div>
+      {/* Filter card */}
+      <div className="bg-white p-4 rounded shadow mb-4">
+        <div className="grid grid-cols-12 gap-4 items-center">
+          <div className="col-span-6">
+            <label className="text-sm text-slate-500 mb-1 block">Search by Name/ID</label>
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search..." />
+          </div>
 
+          <div className="col-span-4">
+            <label className="text-sm text-slate-500 mb-1 block">Filter by Class</label>
+            <select className="w-full p-2 border rounded text-sm">
+              <option value="">Select Class</option>
+            </select>
+          </div>
+
+          <div className="col-span-2 flex items-end justify-end">
+            <button className="px-4 py-2 bg-indigo-600 text-white rounded text-sm">Search</button>
+          </div>
+        </div>
+      </div>
       {loading ? (
         <div>Loading…</div>
       ) : error ? (
         <div className="text-red-600">{error}</div>
       ) : (
         <>
-          <Table columns={columns} data={paged} />
+          <div className="bg-white rounded shadow p-4">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="text-sm text-slate-500">Row Per Page</div>
+                <select className="p-1 border rounded text-sm" value={String(pageSize)} onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }}>
+                  <option value={5}>5</option>
+                  <option value={10}>10</option>
+                  <option value={20}>20</option>
+                </select>
+                <div className="text-sm text-slate-400 ml-2">Entries</div>
+              </div>
 
-          <Pagination
-            total={total}
-            pageSize={pageSize}
-            currentPage={page}
-            onPageChange={(p) => setCurrentPage(p)}
-            onPageSizeChange={(s) => {
-              setPageSize(s)
-              setCurrentPage(1)
-            }}
-          />
+              <div className="w-64">
+                <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search" />
+              </div>
+            </div>
+
+            {paged.length === 0 ? (
+              <div className="py-12 text-center text-slate-500">No data available in table</div>
+            ) : (
+              <Table columns={columns} data={paged} />
+            )}
+
+            <div className="flex justify-end mt-4">
+              <Pagination
+                total={total}
+                pageSize={pageSize}
+                currentPage={page}
+                onPageChange={(p) => setCurrentPage(p)}
+                onPageSizeChange={(s) => {
+                  setPageSize(s)
+                  setCurrentPage(1)
+                }}
+              />
+            </div>
+          </div>
         </>
       )}
     </div>
