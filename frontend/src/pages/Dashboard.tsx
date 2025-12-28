@@ -4,6 +4,7 @@ import MetricCard from '../components/dashboard/MetricCard'
 import QuickLinks from '../components/dashboard/QuickLinks'
 import FinancialCard from '../components/dashboard/FinancialCard'
 import CalendarWidget from '../components/dashboard/CalendarWidget'
+import PageHeader from '../components/PageHeader'
 
 const Dashboard: React.FC = () => {
   const [summary, setSummary] = useState<any>(null)
@@ -26,7 +27,7 @@ const Dashboard: React.FC = () => {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Admin Dashboard</h1>
+      <PageHeader title="Admin Dashboard" crumbs={[{ label: 'Dashboard' }]} />
 
       <div className="grid grid-cols-12 gap-4">
         {/* Left metrics */}

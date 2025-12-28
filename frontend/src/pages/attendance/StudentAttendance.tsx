@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react'
 import Icon from '../../components/Icon'
 import { Button } from '../../components/ui'
+import PageHeader from '../../components/PageHeader'
 
 function formatDate(d: Date) {
   const y = d.getFullYear()
@@ -133,10 +134,7 @@ const StudentAttendance: React.FC = () => {
 
   return (
     <div className="p-6">
-      <div className="mb-4">
-        <div className="text-xl font-semibold">Student Attendance</div>
-        <div className="text-sm text-slate-400">Dashboard / Attendance</div>
-      </div>
+      <PageHeader title="Student Attendance" crumbs={[{ label: 'Dashboard', to: '/' }, { label: 'Attendance' }]} />
 
       <div className="bg-white rounded shadow p-6 mb-6">
         <div className="grid grid-cols-12 gap-4 items-end pb-4 border-b">
