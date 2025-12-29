@@ -6,14 +6,27 @@ import Icon from './Icon'
 const MainLayout: React.FC = () => {
   const { user, logout } = useAuth()
   const [frontOfficeOpen, setFrontOfficeOpen] = useState(false)
+  const [feesOpen, setFeesOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState<boolean>(() => localStorage.getItem('sidebar-collapsed') === 'true')
   const profileRef = useRef<HTMLDivElement | null>(null)
+  const feesRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
         setProfileOpen(false)
+      }
+    }
+    document.addEventListener('click', handler)
+    return () => document.removeEventListener('click', handler)
+  }, [])
+
+  // close fees dropdown when clicking outside
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (feesRef.current && !feesRef.current.contains(e.target as Node)) {
+        setFeesOpen(false)
       }
     }
     document.addEventListener('click', handler)
@@ -210,57 +223,84 @@ const MainLayout: React.FC = () => {
             <div className="text-xs text-slate-400 mb-3 uppercase tracking-wide">Finance & Accounts</div>
 
             {!collapsed && (
-              <ul className="mt-1 space-y-1">
-                <li>
-                  <Link to="/fees" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="money" className="w-4 h-4" /></div>
-                      <span className="text-sm">Fees Maker</span>
-                    </div>
-                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
-                  </Link>
-                </li>
+              <div ref={feesRef}>
+                <button
+                  aria-expanded={feesOpen}
+                  onClick={() => setFeesOpen((s) => !s)}
+                  className="w-full flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="money" className="w-4 h-4" /></div>
+                    <span className="text-sm">Fees Maker</span>
+                  </div>
+                  <Icon name="chevRight" className={`w-4 h-4 text-slate-400 transition-transform ${feesOpen ? 'rotate-90' : ''}`} />
+                </button>
 
-                <li>
-                  <Link to="/accounts" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="book" className="w-4 h-4" /></div>
-                      <span className="text-sm">Accounts</span>
-                    </div>
-                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
-                  </Link>
-                </li>
+                {feesOpen && !collapsed && (
+                  <ul className="mt-2 pl-6 space-y-1">
+                    <li>
+                      <Link to="/fees/fee-heads" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                        <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                        <span>fee-heads</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/fees/class-fee-plans" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                        <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                        <span>Class Fee Plans</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/fees/fine-rules" className="flex items-center gap-2 text-slate-600 text-sm px-2 py-1 rounded hover:bg-slate-50">
+                        <div className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2" />
+                        <span>Fee Fine Rules</span>
+                      </Link>
+                    </li>
+                  </ul>
+                )}
 
-                <li>
-                  <Link to="/expenses" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="flag" className="w-4 h-4" /></div>
-                      <span className="text-sm">Expenses</span>
-                    </div>
-                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
-                  </Link>
-                </li>
+                <ul className="mt-3 space-y-1">
+                  <li>
+                    <Link to="/accounts" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="book" className="w-4 h-4" /></div>
+                        <span className="text-sm">Accounts</span>
+                      </div>
+                      <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                    </Link>
+                  </li>
 
-                <li>
-                  <Link to="/fees/report" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="download" className="w-4 h-4" /></div>
-                      <span className="text-sm">Fees Report</span>
-                    </div>
-                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
-                  </Link>
-                </li>
+                  <li>
+                    <Link to="/expenses" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="flag" className="w-4 h-4" /></div>
+                        <span className="text-sm">Expenses</span>
+                      </div>
+                      <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                    </Link>
+                  </li>
 
-                <li>
-                  <Link to="/fees/collect" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="checkCircle" className="w-4 h-4" /></div>
-                      <span className="text-sm">Fees Collection</span>
-                    </div>
-                    <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
-                  </Link>
-                </li>
-              </ul>
+                  <li>
+                    <Link to="/fees/report" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="download" className="w-4 h-4" /></div>
+                        <span className="text-sm">Fees Report</span>
+                      </div>
+                      <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/fees/collect" className="flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="checkCircle" className="w-4 h-4" /></div>
+                        <span className="text-sm">Fees Collection</span>
+                      </div>
+                      <Icon name="chevRight" className="w-4 h-4 text-slate-400" />
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             )}
 
             {collapsed && (

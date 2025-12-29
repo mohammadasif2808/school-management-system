@@ -32,6 +32,12 @@ import FeesCollect from './pages/finance/FeesCollect'
 import FeesReport from './pages/finance/FeesReport'
 import AccountsIndex from './pages/finance/AccountsIndex'
 import ExpensesIndex from './pages/finance/ExpensesIndex'
+import FeeHeads from './pages/finance/FeeHeads'
+import FeeHeadCreate from './pages/finance/FeeHeadCreate'
+import ClassFeePlans from './pages/finance/ClassFeePlans'
+import ClassFeePlanCreate from './pages/finance/ClassFeePlanCreate'
+import FeeFineRules from './pages/finance/FeeFineRules'
+import FineRuleCreate from './pages/finance/FineRuleCreate' 
 const AppRouter: React.FC = () => {
   return (
     <AuthProvider>
@@ -66,6 +72,12 @@ const AppRouter: React.FC = () => {
 
           {/* Finance & Accounts */}
           <Route path="fees" element={<FeesIndex />} />
+          <Route path="fees/fee-heads" element={<FeeHeads />} />
+          <Route path="fees/fee-heads/create" element={<FeeHeadCreate />} />
+          <Route path="fees/class-fee-plans" element={<ClassFeePlans />} />
+          <Route path="fees/class-fee-plans/create" element={<ClassFeePlanCreate />} />
+          <Route path="fees/fine-rules" element={<FeeFineRules />} />
+          <Route path="fees/fine-rules/create" element={<FineRuleCreate />} />
           <Route path="fees/generate" element={<FeesGeneration />} />
           <Route path="fees/collect" element={<FeesCollect />} />
           <Route path="fees/report" element={<FeesReport />} />
