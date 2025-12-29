@@ -2,17 +2,20 @@
 
 This file is a compact onboarding guide for automated agents (Copilot/CLAUDE/etc.) working on this repository.
 
+**Repository note:** Two projects: `school_project` (legacy Laravel) and `new_school_project` (React). The primary task is to reimplement the Laravel front-end in `new_school_project` using reactJs. Focus on frontend-only work, use `frontend/src/mocks/mockApi.ts` for mocked APIs, and do not modify or rely on the Laravel backend. Mocks may be replaced later by a Java Spring Boot backend.
+
 ## Quick onboarding (copy-paste)
 1. Clone the repo and open workspace root.
 2. Backend: start Laravel dev server
    - php artisan serve
    - (if needed) php artisan migrate --seed
    - Load seeders per module: php artisan module:seed --module=ClassesAndSections
-3. Frontend: use mock API for rapid UI work
+3. Frontend: reimplement Laravel front-end in `new_school_project` using mock API for rapid UI work
    - cd frontend
    - npm install
    - set env: VITE_USE_MOCK=true (or create .env with VITE_USE_MOCK=true)
    - npm run dev (Vite)
+   - Use `frontend/src/mocks/mockApi.ts` for mocked responses; do not change or rely on the Laravel backend.
 4. Fast checks
    - Frontend type-check: npx tsc --noEmit
    - Run backend tests: vendor/bin/phpunit or php artisan test
