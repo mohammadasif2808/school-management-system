@@ -45,7 +45,50 @@ const TimetableSchool: React.FC = () => {
       </div>
 
       <div className="bg-white rounded shadow p-4">
-        <Table columns={columns} data={data as any} />
+        {data && data.length ? (
+          (() => {
+            const tt = data[0]
+            const days = tt.days || []
+            const timesSet = new Set<string>()
+            days.forEach((d: any) => d.periods.forEach((p: any) => timesSet.add(p.time)))
+            const times = Array.from(timesSet)
+            return (
+              <div className="overflow-auto">
+                <table className="w-full table-fixed border-collapse">
+                  <thead>
+                    <tr>
+                      <th className="border p-2 text-left">Day</th>
+                      {times.map((t: string) => (
+                        <th key={t} className="border p-2 text-left">{t}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {days.map((d: any) => (
+                      <tr key={d.day}>
+                        <td className="border p-2 align-top font-medium">{d.day}</td>
+                        {times.map((t: string) => {
+                          const period = (d.periods || []).find((p: any) => p.time === t)
+                          return (
+                            <td key={t} className="border p-2 align-top">
+                              {period ? (
+                                <div className="text-sm">{period.class}</div>
+                              ) : (
+                                <div className="text-slate-400">-</div>
+                              )}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          })()
+        ) : (
+          <div className="text-center text-slate-500">No timetable data available</div>
+        )}
       </div>
     </div>
   )

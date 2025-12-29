@@ -58,9 +58,41 @@ let onlineExams = [
   { id: 1, title: 'Mid Term', class: 'Grade 1' }
 ]
 
-let classTimetables: any[] = []
-let teacherTimetables: any[] = []
-let schoolTimetables: any[] = []
+let classTimetables: any[] = [
+  {
+    class_id: 1,
+    class_name: 'Grade 1',
+    days: [
+      { day: 'Monday', periods: [ { time: '08:00-09:00', subject: 'Maths', teacher: 'Mr. Anderson', room: 'Room 101' }, { time: '09:00-10:00', subject: 'English', teacher: 'Ms. Patel', room: 'Room 102' }, { time: '10:15-11:00', subject: 'Science', teacher: 'Mr. Khan', room: 'Room 201' } ] },
+      { day: 'Tuesday', periods: [ { time: '08:00-09:00', subject: 'English', teacher: 'Ms. Patel', room: 'Room 102' }, { time: '09:00-10:00', subject: 'Maths', teacher: 'Mr. Anderson', room: 'Room 101' } ] },
+      { day: 'Wednesday', periods: [ { time: '08:00-09:00', subject: 'Science', teacher: 'Mr. Khan', room: 'Room 201' }, { time: '09:00-10:00', subject: 'Maths', teacher: 'Mr. Anderson', room: 'Room 101' } ] },
+      { day: 'Thursday', periods: [ { time: '08:00-09:00', subject: 'English', teacher: 'Ms. Patel', room: 'Room 102' } ] },
+      { day: 'Friday', periods: [ { time: '08:00-09:00', subject: 'Assembly', teacher: '-', room: 'Auditorium' } ] }
+    ]
+  }
+]
+
+let teacherTimetables: any[] = [
+  {
+    teacher_id: 1,
+    teacher_name: 'Mr. Anderson',
+    days: [
+      { day: 'Monday', periods: [ { time: '08:00-09:00', class: 'Grade 1', subject: 'Maths', room: 'Room 101' }, { time: '09:00-10:00', class: 'Grade 2', subject: 'Maths', room: 'Room 102' } ] },
+      { day: 'Tuesday', periods: [ { time: '09:00-10:00', class: 'Grade 1', subject: 'Maths', room: 'Room 101' } ] }
+    ]
+  }
+]
+
+let schoolTimetables: any[] = [
+  {
+    school_id: 1,
+    school_name: 'Springfield High',
+    days: [
+      { day: 'Monday', periods: [ { time: '08:00-09:00', class: 'Grade 1 - Maths (Rm 101)' }, { time: '09:00-10:00', class: 'Grade 2 - English (Rm 102)' } ] },
+      { day: 'Tuesday', periods: [ { time: '08:00-09:00', class: 'Grade 1 - English (Rm 102)' } ] }
+    ]
+  }
+]
 
 let feeHeads = [
   { id: 1, name: 'Tuition' },

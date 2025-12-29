@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react'
 import { listAssignments } from '../../services/assignments'
+import { listClasses } from '../../services/classes'
 import { Table } from '../../components/ui'
 
 const Assignments: React.FC = () => {
   const [data, setData] = useState<any[]>([])
+  const [classesMap, setClassesMap] = useState<Record<number, string>>({})
 
   useEffect(() => {
     fetch()
+    listClasses().then((c) => {
+      const map: Record<number, string> = {}
+      (c || []).forEach((x: any) => { if (x?.id) map[x.id] = x.name })
+      setClassesMap(map)
+    })
   }, [])
 
   const fetch = async () => {
@@ -18,7 +25,11 @@ const Assignments: React.FC = () => {
     }
   }
 
-  const columns = [{ key: 'id', title: 'ID', render: (r: any) => r.id }, { key: 'title', title: 'Title', render: (r: any) => r.title }]
+  const columns = [
+    { key: 'id', title: 'ID', render: (r: any) => r.id },
+    { key: 'title', title: 'Title', render: (r: any) => r.title },
+    { key: 'class', title: 'Class', render: (r: any) => classesMap[r.class_id] || r.class_id || '-' }
+  ]
 
   return (
     <div>

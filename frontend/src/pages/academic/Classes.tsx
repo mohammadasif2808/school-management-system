@@ -20,7 +20,8 @@ const Classes: React.FC = () => {
 
   const columns = [
     { key: 'id', title: 'ID', render: (r: ClassRow) => r.id },
-    { key: 'name', title: 'Name', render: (r: ClassRow) => r.name }
+    { key: 'name', title: 'Name', render: (r: ClassRow) => r.name },
+    { key: 'actions', title: 'Action', render: (r: ClassRow) => (<div className="flex items-center gap-3"><button className="text-indigo-600 text-sm">Edit</button><button className="text-red-600 text-sm">Delete</button></div>) }
   ]
 
   return (
@@ -29,6 +30,10 @@ const Classes: React.FC = () => {
         <div>
           <h1 className="text-2xl font-bold">Classes</h1>
           <div className="text-sm text-slate-400">Academic / Classes</div>
+        </div>
+
+        <div>
+          <button className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md text-sm shadow-sm">+ Create Class</button>
         </div>
       </div>
 

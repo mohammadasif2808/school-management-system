@@ -18,7 +18,11 @@ const OnlineExamTeacherExams: React.FC = () => {
     }
   }
 
-  const columns = [{ key: 'id', title: 'ID', render: (r: any) => r.id }, { key: 'title', title: 'Title', render: (r: any) => r.title }]
+  const columns = [
+    { key: 'id', title: 'ID', render: (r: any) => r.id },
+    { key: 'title', title: 'Title', render: (r: any) => r.title },
+    { key: 'class', title: 'Class', render: (r: any) => r.class || '-' }
+  ]
 
   return (
     <div>

@@ -1,0 +1,8 @@
+{
+  "page": "School Time Table",
+  "screenshots": ["page-timetable-school.png"],
+  "columns": ["School","Monday","Tuesday","Wednesday","Thursday","Friday"],
+  "mockEndpoints": ["/timetable/school"],
+  "acceptanceCriteria": ["match screenshot columns and order","mock updated"],
+  "notes": "Rendered days from mock data"
+} 

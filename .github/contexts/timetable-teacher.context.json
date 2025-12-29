@@ -1,0 +1,8 @@
+{
+  "page": "Teacher Time Table",
+  "screenshots": ["page-timetable-teacher.png"],
+  "columns": ["Teacher","Monday","Tuesday","Wednesday","Thursday","Friday"],
+  "mockEndpoints": ["/timetable/teacher"],
+  "acceptanceCriteria": ["match screenshot columns and order","mock updated"],
+  "notes": "Rendered days from mock data"
+} 
