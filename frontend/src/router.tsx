@@ -37,7 +37,20 @@ import FeeHeadCreate from './pages/finance/FeeHeadCreate'
 import ClassFeePlans from './pages/finance/ClassFeePlans'
 import ClassFeePlanCreate from './pages/finance/ClassFeePlanCreate'
 import FeeFineRules from './pages/finance/FeeFineRules'
-import FineRuleCreate from './pages/finance/FineRuleCreate' 
+import FineRuleCreate from './pages/finance/FineRuleCreate'
+
+// Academic pages
+import Classrooms from './pages/academic/Classrooms'
+import Subjects from './pages/academic/Subjects'
+import Classes from './pages/academic/Classes'
+import Timetable from './pages/academic/Timetable'
+import TimetableTeacher from './pages/academic/TimetableTeacher'
+import TimetableSchool from './pages/academic/TimetableSchool'
+import StudyMaterials from './pages/academic/StudyMaterials'
+import Homework from './pages/academic/Homework'
+import Assignments from './pages/academic/Assignments'
+import QuestionBankQuestions from './pages/academic/QuestionBankQuestions'
+import OnlineExamTeacherExams from './pages/academic/OnlineExamTeacherExams' 
 const AppRouter: React.FC = () => {
   return (
     <AuthProvider>
@@ -91,6 +104,20 @@ const AppRouter: React.FC = () => {
           <Route path="front-office/setup" element={<FrontOfficeSetup />} />
 
           <Route path="parents" element={<Parents />} />
+
+          {/* Academic routes */}
+          <Route path="classrooms" element={<Classrooms />} />
+          <Route path="subjects" element={<Subjects />} />
+          <Route path="classes" element={<Classes />} />
+          <Route path="timetable" element={<Timetable />} />
+          <Route path="timetable/teacher" element={<TimetableTeacher />} />
+          <Route path="timetable/school" element={<TimetableSchool />} />
+          <Route path="study-materials" element={<StudyMaterials />} />
+          <Route path="homework" element={<Homework />} />
+          <Route path="assignments" element={<Assignments />} />
+          <Route path="question-bank/questions" element={<QuestionBankQuestions />} />
+          <Route path="online-exam/teacher/exams" element={<OnlineExamTeacherExams />} />
+
           {/* Add more routes per module here */}
         </Route>
 

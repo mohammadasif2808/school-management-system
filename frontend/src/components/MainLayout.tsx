@@ -8,9 +8,11 @@ const MainLayout: React.FC = () => {
   const [frontOfficeOpen, setFrontOfficeOpen] = useState(false)
   const [feesOpen, setFeesOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const [timeTableOpen, setTimeTableOpen] = useState(false)
   const [collapsed, setCollapsed] = useState<boolean>(() => localStorage.getItem('sidebar-collapsed') === 'true')
   const profileRef = useRef<HTMLDivElement | null>(null)
   const feesRef = useRef<HTMLDivElement | null>(null)
+  const timeTableRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -27,6 +29,17 @@ const MainLayout: React.FC = () => {
     const handler = (e: MouseEvent) => {
       if (feesRef.current && !feesRef.current.contains(e.target as Node)) {
         setFeesOpen(false)
+      }
+    }
+    document.addEventListener('click', handler)
+    return () => document.removeEventListener('click', handler)
+  }, [])
+
+  // close timetable dropdown when clicking outside
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (timeTableRef.current && !timeTableRef.current.contains(e.target as Node)) {
+        setTimeTableOpen(false)
       }
     }
     document.addEventListener('click', handler)
@@ -315,9 +328,105 @@ const MainLayout: React.FC = () => {
               </div>
             )}
           </div>
+
+          <div>
+            <div className="text-xs text-slate-400 mb-3 uppercase tracking-wide">Academic</div>
+
+              <div ref={timeTableRef}>
+                <ul className="space-y-2">
+                  <li>
+                    <Link to="/classrooms" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className={`w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 ${collapsed ? 'mx-auto' : ''}`}><Icon name="building" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Class Room</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/subjects" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="book" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Subject</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/classes" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="list" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Classes</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <div>
+                      <button
+                        aria-expanded={timeTableOpen}
+                        onClick={() => setTimeTableOpen((s) => !s)}
+                        className="w-full flex items-center justify-between gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="calendar" className="w-4 h-4" /></div>
+                          <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Time Table</span>
+                        </div>
+                        <Icon name="chevRight" className={`w-4 h-4 text-slate-400 transition-transform ${timeTableOpen ? 'rotate-90' : ''}`} />
+                      </button>
+
+                      {timeTableOpen && !collapsed && (
+                        <ul className="mt-2 pl-6 space-y-1">
+                          <li><Link to="/timetable" className="block px-3 py-1 text-sm">Class Time Table</Link></li>
+                          <li><Link to="/timetable/teacher" className="block px-3 py-1 text-sm">Teacher Time Table</Link></li>
+                          <li><Link to="/timetable/school" className="block px-3 py-1 text-sm">School Time Table</Link></li>
+                        </ul>
+                      )}
+
+                      {timeTableOpen && collapsed && (
+                        <div className="absolute left-16 top-20 bg-white shadow rounded p-2 z-50">
+                          <ul className="space-y-1">
+                            <li><Link to="/timetable" className="block px-3 py-1 text-sm">Class Time Table</Link></li>
+                            <li><Link to="/timetable/teacher" className="block px-3 py-1 text-sm">Teacher Time Table</Link></li>
+                            <li><Link to="/timetable/school" className="block px-3 py-1 text-sm">School Time Table</Link></li>
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </li>
+
+                  <li>
+                    <Link to="/study-materials" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="book" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Study Material</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/homework" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="list" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Homework</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/assignments" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="list" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Assignments</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/question-bank/questions" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="list" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Question Bank</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/online-exam/teacher/exams" className="flex items-center gap-2 text-slate-700 px-2 py-1.5 rounded hover:bg-slate-50">
+                      <div className="w-8 h-8 rounded-sm bg-slate-50 border flex items-center justify-center text-indigo-600 text-sm"><Icon name="book" className="w-4 h-4" /></div>
+                      <span className={`text-sm ${collapsed ? 'hidden' : ''}`}>Online Exam</span>
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
         </nav>
-
-
       </aside>
 
       <main className="flex-1 p-6">

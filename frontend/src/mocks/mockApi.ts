@@ -22,6 +22,46 @@ let classesMock = [
   { id: 3, name: 'Grade 3' }
 ]
 
+// Academic mocks
+let classrooms = [
+  { id: 1, name: 'Room 101', capacity: 30, note: 'Ground floor', status: 'active' },
+  { id: 2, name: 'Room 102', capacity: 25, note: 'Near lab', status: 'active' },
+  { id: 3, name: 'Room 201', capacity: 32, note: '2nd floor', status: 'inactive' },
+  { id: 4, name: 'Room 202', capacity: 28, note: 'Science block', status: 'active' },
+  { id: 5, name: 'Auditorium', capacity: 200, note: 'Main hall', status: 'active' }
+]
+
+let subjects = [
+  { id: 1, name: 'Maths', code: 'MATH', type: 'Core', is_minor_subject: false, sort_order: 1, staff: [ { id: 1, name: 'Mr. Anderson', phone: '555-1234', designation: 'Teacher' } ] },
+  { id: 2, name: 'English', code: 'ENG', type: 'Core', is_minor_subject: false, sort_order: 2, staff: [] },
+  { id: 3, name: 'Science', code: 'SCI', type: 'Core', is_minor_subject: false, sort_order: 3, staff: [] }
+]
+
+let studyMaterials = [
+  { id: 1, title: 'Chapter 1 - Algebra', class_id: 1 },
+  { id: 2, title: 'Chapter 2 - Grammar', class_id: 2 }
+]
+
+let homeworks = [
+  { id: 1, title: 'Homework 1', class_id: 1, due_date: '2026-01-05' }
+]
+
+let assignmentsMock = [
+  { id: 1, title: 'Assignment 1', class_id: 1 }
+]
+
+let questionBankQuestions = [
+  { id: 1, title: 'Sample Question 1', subject: 'Maths' }
+]
+
+let onlineExams = [
+  { id: 1, title: 'Mid Term', class: 'Grade 1' }
+]
+
+let classTimetables: any[] = []
+let teacherTimetables: any[] = []
+let schoolTimetables: any[] = []
+
 let feeHeads = [
   { id: 1, name: 'Tuition' },
   { id: 2, name: 'Transport' },
@@ -98,120 +138,49 @@ const mockApi = {
       return { data: classesMock }
     }
 
+    // academic endpoints
+    if (path === '/classrooms') {
+      return { data: classrooms }
+    }
+
+    if (path === '/subjects') {
+      return { data: subjects }
+    }
+
+    if (path === '/study-materials') {
+      return { data: studyMaterials }
+    }
+
+    if (path === '/homework') {
+      return { data: homeworks }
+    }
+
+    if (path === '/assignments') {
+      return { data: assignmentsMock }
+    }
+
+    if (path === '/question-bank/questions') {
+      return { data: questionBankQuestions }
+    }
+
+    if (path === '/online-exam/teacher/exams') {
+      return { data: onlineExams }
+    }
+
+    if (path === '/timetable') {
+      return { data: classTimetables }
+    }
+
+    if (path === '/timetable/teacher') {
+      return { data: teacherTimetables }
+    }
+
+    if (path === '/timetable/school') {
+      return { data: schoolTimetables }
+    }
+
     if (path === '/fee-heads') {
       return { data: feeHeads }
-    }
-
-    if (path === '/fees') {
-      return { data: fees }
-    }
-
-    if (path === '/results') {
-      return { data: results }
-    }
-
-    if (path.match(/^\/students\/(\d+)/)) {
-      const id = parseId(path)
-      const s = students.find((x) => x.id === id) || null
-      return { data: s }
-    }
-
-    if (path === '/staff') {
-      return { data: staff }
-    }
-    if (path === '/results') {
-      return { data: results }
-    }
-
-    if (path.match(/^\/results\/(\d+)/)) {
-      const id = parseId(path)
-      const r = results.find((x) => x.id === id) || null
-      return { data: r }
-    }
-    if (path.match(/^\/staff\/(\d+)/)) {
-      const id = parseId(path)
-      const s = staff.find((x) => x.id === id) || null
-      return { data: s }
-    }
-
-    if (path === '/results') {
-      return { data: results }
-    }
-
-    if (path.match(/^\/results\/(\d+)/)) {
-      const id = parseId(path)
-      const r = results.find((x) => x.id === id) || null
-      return { data: r }
-    }
-
-    if (path === '/visitors') {
-      return { data: visitors }
-    }
-
-    if (path.match(/^\/visitors\/(\d+)/)) {
-      const id = parseId(path)
-      const v = visitors.find((x) => x.id === id) || null
-      return { data: v }
-    }
-
-    if (path === '/phone-calls') {
-      return { data: phoneCalls }
-    }
-
-    if (path.match(/^\/phone-calls\/(\d+)/)) {
-      const id = parseId(path)
-      const c = phoneCalls.find((x) => x.id === id) || null
-      return { data: c }
-    }
-
-    if (path === '/half-day-notices') {
-      return { data: halfDayNotices }
-    }
-
-    if (path.match(/^\/half-day-notices\/(\d+)/)) {
-      const id = parseId(path)
-      const h = halfDayNotices.find((x) => x.id === id) || null
-      return { data: h }
-    }
-
-    if (path === '/postal') {
-      return { data: postals }
-    }
-
-    if (path.match(/^\/postal\/(\d+)/)) {
-      const id = parseId(path)
-      const p = postals.find((x) => x.id === id) || null
-      return { data: p }
-    }
-
-    if (path === '/admissions') {
-      return { data: admissions }
-    }
-
-    if (path.match(/^\/admissions\/(\d+)/)) {
-      const id = parseId(path)
-      const a = admissions.find((x) => x.id === id) || null
-      return { data: a }
-    }
-
-    if (path === '/complaints') {
-      return { data: complaints }
-    }
-
-    if (path.match(/^\/complaints\/(\d+)/)) {
-      const id = parseId(path)
-      const c = complaints.find((x) => x.id === id) || null
-      return { data: c }
-    }
-
-    if (path === '/categories') {
-      return { data: categories }
-    }
-
-    if (path.match(/^\/categories\/(\d+)/)) {
-      const id = parseId(path)
-      const cat = categories.find((x) => x.id === id) || null
-      return { data: cat }
     }
 
     return { data: null }
@@ -247,6 +216,25 @@ const mockApi = {
       const id = staff.length ? Math.max(...staff.map((s) => s.id)) + 1 : 1
       const s = { id, ...payload }
       staff.push(s)
+      return { data: s }
+    }
+
+    // create subject
+    if (path === '/subjects') {
+      const id = subjects.length ? Math.max(...subjects.map((s) => s.id)) + 1 : 1
+      const s: any = {
+        id,
+        name: payload.name || '',
+        code: payload.code || '',
+        type: payload.type || '',
+        is_minor_subject: !!payload.is_minor_subject,
+        sort_order: payload.sort_order || (subjects.length + 1),
+        staff: []
+      }
+      if (payload.staff_ids && Array.isArray(payload.staff_ids)) {
+        s.staff = staff.filter((st) => payload.staff_ids.includes(st.id))
+      }
+      subjects.push(s)
       return { data: s }
     }
 
@@ -315,22 +303,24 @@ const mockApi = {
       return { data: staff.find((s) => s.id === id) || null }
     }
 
-    if (path.match(/^\/visitors\/(\d+)/)) {
+    // classrooms update
+    if (path.match(/^\/classrooms\/(\d+)/)) {
       const id = parseId(path)
-      visitors = visitors.map((v) => (v.id === id ? { ...v, ...payload } : v))
-      return { data: visitors.find((v) => v.id === id) || null }
+      classrooms = classrooms.map((c) => (c.id === id ? { ...c, ...payload } : c))
+      return { data: classrooms.find((c) => c.id === id) || null }
     }
 
-    if (path.match(/^\/visitors\/(\d+)/)) {
+    // subjects update
+    if (path.match(/^\/subjects\/(\d+)/)) {
       const id = parseId(path)
-      visitors = visitors.map((v) => (v.id === id ? { ...v, ...payload } : v))
-      return { data: visitors.find((v) => v.id === id) || null }
-    }
-
-    if (path.match(/^\/visitors\/(\d+)/)) {
-      const id = parseId(path)
-      visitors = visitors.map((v) => (v.id === id ? { ...v, ...payload } : v))
-      return { data: visitors.find((v) => v.id === id) || null }
+      const existing = subjects.find((s) => s.id === id) || {}
+      const updated: any = { ...existing, ...payload }
+      if (payload && payload.staff_ids && Array.isArray(payload.staff_ids)) {
+        updated.staff = staff.filter((st) => payload.staff_ids.includes(st.id))
+        delete updated.staff_ids
+      }
+      subjects = subjects.map((s) => (s.id === id ? updated : s))
+      return { data: subjects.find((s) => s.id === id) || null }
     }
 
     if (path.match(/^\/visitors\/(\d+)/)) {
@@ -377,6 +367,18 @@ const mockApi = {
     if (path.match(/^\/admissions\/(\d+)/)) {
       const id = parseId(path)
       admissions = admissions.filter((a) => a.id !== id)
+      return { data: {} }
+    }
+
+    if (path.match(/^\/classrooms\/(\d+)/)) {
+      const id = parseId(path)
+      classrooms = classrooms.filter((c) => c.id !== id)
+      return { data: {} }
+    }
+
+    if (path.match(/^\/subjects\/(\d+)/)) {
+      const id = parseId(path)
+      subjects = subjects.filter((s) => s.id !== id)
       return { data: {} }
     }
 
